@@ -708,6 +708,60 @@
       "provenance": "reference-derived"
     },
     {
+      "name": "neg-required-field-missing",
+      "kind": "negative",
+      "description": "a Capsule without operator, a REQUIRED member (check 1).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-capsule-id-malformed",
+      "kind": "negative",
+      "description": "capsule_id written in upper-case hex: it MUST be 64 lower-case hex digits (check 1).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-action-type-invalid",
+      "kind": "negative",
+      "description": "action_type outside the closed {fyi, decide} set (check 1).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-constraints-not-array",
+      "kind": "negative",
+      "description": "constraints is an object, not an array (check 1).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-disposition-approver-missing",
+      "kind": "negative",
+      "description": "a disposition without its REQUIRED approver (check 1).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-disposition-decision-missing",
+      "kind": "negative",
+      "description": "a disposition without its REQUIRED decision (check 1).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-disposition-human-disposed-not-bool",
+      "kind": "negative",
+      "description": "human_disposed is the string 'false', not a boolean (check 1).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-chain-parent-malformed",
+      "kind": "negative",
+      "description": "chain.parent_capsule_id is not a 64-hex capsule_id (check 6).",
+      "provenance": "reference-derived"
+    },
+    {
+      "name": "neg-chain-relation-missing",
+      "kind": "negative",
+      "description": "a chain block without its REQUIRED relation (check 6).",
+      "provenance": "reference-derived"
+    },
+    {
       "name": "neg-field-not-string-decision-list",
       "kind": "negative",
       "description": "disposition.decision is a JSON list, not a string: a type error, not an unregistered value -> field_not_string (check 1).",
@@ -856,60 +910,6 @@
       "kind": "positive",
       "description": "Twin of canonical-integer-negative-zero with every -0 token written 0 (action_id kept identical so the preimages match): the JCS bytes and capsule_id MUST equal that case's, so -0 and 0 give the same JSON-DIGEST.",
       "provenance": "spec-derived"
-    },
-    {
-      "name": "neg-required-field-missing",
-      "kind": "negative",
-      "description": "a Capsule without operator, a REQUIRED member (check 1).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-capsule-id-malformed",
-      "kind": "negative",
-      "description": "capsule_id written in upper-case hex: it MUST be 64 lower-case hex digits (check 1).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-action-type-invalid",
-      "kind": "negative",
-      "description": "action_type outside the closed {fyi, decide} set (check 1).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-constraints-not-array",
-      "kind": "negative",
-      "description": "constraints is an object, not an array (check 1).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-disposition-approver-missing",
-      "kind": "negative",
-      "description": "a disposition without its REQUIRED approver (check 1).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-disposition-decision-missing",
-      "kind": "negative",
-      "description": "a disposition without its REQUIRED decision (check 1).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-disposition-human-disposed-not-bool",
-      "kind": "negative",
-      "description": "human_disposed is the string 'false', not a boolean (check 1).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-chain-parent-malformed",
-      "kind": "negative",
-      "description": "chain.parent_capsule_id is not a 64-hex capsule_id (check 6).",
-      "provenance": "reference-derived"
-    },
-    {
-      "name": "neg-chain-relation-missing",
-      "kind": "negative",
-      "description": "a chain block without its REQUIRED relation (check 6).",
-      "provenance": "reference-derived"
     }
   ],
   "spec_versions": [
