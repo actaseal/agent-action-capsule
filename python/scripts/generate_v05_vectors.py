@@ -25,6 +25,12 @@ decision_id changed under the original capsule_id (check 2 fails), and a
 non-string decision_id (check 1, field_not_string). A case's "kind" names
 the result the reference verify() must give; it defaults to positive.
 
+Nine negatives cover rules of checks 1 and 6 that no other capsule case
+reaches: a missing REQUIRED member, a capsule_id in upper-case hex, an
+action_type outside the closed set, constraints that is not an array, a
+disposition without approver or decision or with a human_disposed that is not
+a boolean, and a chain with a malformed parent_capsule_id or no relation.
+
 The manifest (vectors.json; "spec" is the newest revision every case verifies
 under, "spec_versions" lists every spec_version the corpus carries) and the SHA256SUMS in vectors/capsule/ and vectors/ are
 updated in place; existing entries are kept.
@@ -85,6 +91,48 @@ def assurance(effect_mode: str, ledger_mode: str) -> dict:
 
 def reference(purpose: str, digest: str) -> dict:
     return {"type": "agent-action-capsule", "digest_alg": "SHA-256", "digest": digest, "citation_purpose": purpose}
+
+
+def check_1_and_6_gap_cases() -> list[dict]:
+    """Rules of checks 1 and 6 that no other case in this corpus reaches.
+
+    Each case breaks one rule and is sealed after the change, so the
+    capsule_id recomputes and only the named rule fails.
+    neg-capsule-id-malformed is the exception: the carried id is the defect.
+    """
+    def base(action_id: str, **members) -> dict:
+        return {**ident(action_id), "assurance": assurance("not_applicable", "standalone"),
+                "disposition": policy_executed(), **members}
+
+    def without(block: dict, member: str) -> dict:
+        return {k: v for k, v in block.items() if k != member}
+
+    chained = {"assurance": assurance("not_applicable", "chained")}
+    upper = seal(base("v05-capsule-id-malformed"))
+    upper["capsule_id"] = upper["capsule_id"].upper()
+    cases = [
+        ("neg-required-field-missing", "a Capsule without operator, a REQUIRED member (check 1).",
+         seal(without(base("v05-required-field-missing"), "operator"))),
+        ("neg-capsule-id-malformed",
+         "capsule_id written in upper-case hex: it MUST be 64 lower-case hex digits (check 1).", upper),
+        ("neg-action-type-invalid", "action_type outside the closed {fyi, decide} set (check 1).",
+         seal(base("v05-action-type-invalid", action_type="execute"))),
+        ("neg-constraints-not-array", "constraints is an object, not an array (check 1).",
+         seal(base("v05-constraints-not-array", constraints={"max_amount": "100"}))),
+        ("neg-disposition-approver-missing", "a disposition without its REQUIRED approver (check 1).",
+         seal(base("v05-approver-missing", disposition=without(policy_executed(), "approver")))),
+        ("neg-disposition-decision-missing", "a disposition without its REQUIRED decision (check 1).",
+         seal(base("v05-decision-missing", disposition=without(policy_executed(), "decision")))),
+        ("neg-disposition-human-disposed-not-bool",
+         "human_disposed is the string 'false', not a boolean (check 1).",
+         seal(base("v05-human-disposed-not-bool", disposition={**policy_executed(), "human_disposed": "false"}))),
+        ("neg-chain-parent-malformed", "chain.parent_capsule_id is not a 64-hex capsule_id (check 6).",
+         seal(base("v05-chain-parent-malformed", chain={"parent_capsule_id": "abc", "relation": "confirms"}, **chained))),
+        ("neg-chain-relation-missing", "a chain block without its REQUIRED relation (check 6).",
+         seal(base("v05-chain-relation-missing", chain={"parent_capsule_id": PARENT}, **chained))),
+    ]
+    return [{"name": name, "kind": "negative", "description": description, "input": capsule}
+            for name, description, capsule in cases]
 
 
 def build_cases() -> list[dict]:
@@ -188,6 +236,7 @@ def build_cases() -> list[dict]:
                 "references": [reference("ran_under", HEX_5)],
             }),
         },
+        *check_1_and_6_gap_cases(),
     ]
 
 

@@ -1,0 +1,20 @@
+{
+  "capsule_id_recomputed": null,
+  "derived": {
+    "attestation_mode": "self_attested",
+    "effect_mode": "not_applicable",
+    "ledger_mode": "standalone"
+  },
+  "description": "capsule_id written in upper-case hex: it MUST be 64 lower-case hex digits (check 1).",
+  "findings": [
+    {
+      "check": 1,
+      "code": "capsule_id_malformed",
+      "detail": "capsule_id MUST be 64 lowercase hex (\u00a75.1)",
+      "severity": "error"
+    }
+  ],
+  "kind": "negative",
+  "ok": false,
+  "provenance": "reference-derived"
+}
